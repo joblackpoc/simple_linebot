@@ -1,0 +1,87 @@
+{% extends "base.html" %}
+
+{% block title %}Setup Two-Factor Authentication{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h3 class="card-title">Setup Two-Factor Authentication</h3>
+    </div>
+    <div class="card-body">
+        <div class="alert alert-info">
+            <strong>Step 1:</strong> Scan the QR code below with your authenticator app
+        </div>
+
+        <div class="text-center mb-4">
+            <img src="data:image/png;base64,{{ qr_code_b64 }}" 
+                 alt="QR Code for 2FA Setup" 
+                 class="img-thumbnail"
+                 style="max-width: 200px;">
+            {% if debug %}
+            <div class="mt-2 text-muted">
+                <small>Debug: {{ issuer }}:{{ username }}</small>
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="alert alert-info">
+            <strong>Step 2:</strong> Or manually enter this secret key:
+        </div>
+
+        <div class="input-group mb-3">
+            <input type="text" 
+                   class="form-control text-center font-monospace" 
+                   value="{{ secret_key }}" 
+                   id="secretKey" 
+                   readonly>
+            <button class="btn btn-outline-secondary" 
+                    type="button" 
+                    onclick="copySecret()">
+                Copy
+            </button>
+        </div>
+
+        <div class="alert alert-warning">
+            <strong>Important:</strong> Save this secret key in a secure place. 
+            You'll need it if you lose access to your authenticator app.
+        </div>
+
+        <div class="d-grid gap-2">
+            <a href="{% url 'verify_2fa' %}" class="btn btn-primary">
+                <i class="bi bi-shield-check"></i> Proceed to Verification
+            </a>
+            <a href="{% url 'logout' %}" class="btn btn-outline-danger">
+                <i class="bi bi-x-circle"></i> Cancel Setup
+            </a>
+        </div>
+    </div>
+    <div class="card-footer text-muted">
+        <small>Issuer: {{ issuer }}</small>
+    </div>
+</div>
+
+<script>
+function copySecret() {
+    const secretKey = document.getElementById('secretKey');
+    secretKey.select();
+    secretKey.setSelectionRange(0, 99999);
+    document.execCommand('copy');
+    
+    // Show tooltip or alert
+    const copyBtn = event.target;
+    const originalText = copyBtn.innerHTML;
+    copyBtn.innerHTML = '<i class="bi bi-check"></i> Copied!';
+    
+    setTimeout(() => {
+        copyBtn.innerHTML = originalText;
+    }, 2000);
+}
+</script>
+
+<style>
+.font-monospace {
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+</style>
+{% endblock %}

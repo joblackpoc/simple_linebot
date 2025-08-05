@@ -1,0 +1,29 @@
+#qr-code {
+    margin: 20px 0;
+    padding: 10px;
+    background: white;
+    display: inline-block;
+    border: 1px solid #ddd;
+}
+
+.secret-key {
+    background: #f8f9fa;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 4px;
+    font-family: monospace;
+    word-break: break-all;
+}
+
+.btn-primary {
+    background: #007bff;
+    color: white;
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    display: inline-block;
+}
+
+.text-muted {
+    color: #6c757d;
+}

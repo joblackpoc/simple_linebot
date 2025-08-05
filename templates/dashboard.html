@@ -1,0 +1,29 @@
+<!-- templates/dashboard.html -->
+{% extends 'base.html' %}
+{% block content %}
+<h2 class="text-xl font-bold mb-4">Dashboard</h2>
+
+<!-- Password -->
+<h3 class="font-semibold">Group Password</h3>
+<form action="{% url 'edit-password' %}" method="post">
+  {% csrf_token %}
+  <input type="text" name="password" value="{{ group_password.password }}" class="border p-1">
+  <button class="bg-blue-500 text-white px-2 py-1">Save</button>
+</form>
+
+<!-- Blacklist Words -->
+<h3 class="font-semibold mt-6">Blacklist Words</h3>
+<form action="{% url 'add-blacklist' %}" method="post">
+  {% csrf_token %}
+  <input name="word" placeholder="Enter word" class="border p-1">
+  <button class="bg-green-500 text-white px-2 py-1">Add</button>
+</form>
+<ul>
+  {% for word in blacklist_words %}
+  <li class="flex justify-between items-center mt-1">
+    <span>{{ word.word }}</span>
+    <a href="{% url 'delete-blacklist' word.pk %}" class="text-red-500">Delete</a>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}
